@@ -1,0 +1,6 @@
+{
+  "name": "Insurance Ease",
+  "description": "Insurance Ease - comprehensive policy and claims management with Spring Boot backend, MySQL, and Android mobile client.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

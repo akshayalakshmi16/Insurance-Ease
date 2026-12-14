@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Portal | Insurance Ease</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+  <!-- ========================================================
+       DESKTOP SIDEBAR NAVIGATION
+       ======================================================== -->
+  <aside class="portal-sidebar" id="portalSidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">🛡️</div>
+      <div class="sidebar-title">
+        <h2>Insurance Ease</h2>
+        <span>Customer Portal</span>
+      </div>
+    </div>
+
+    <!-- Navigation Menu Items -->
+    <nav class="sidebar-nav">
+      <a class="nav-item active" onclick="switchView('dashboard', this)">
+        <span class="nav-icon">📊</span>
+        <span>Dashboard</span>
+      </a>
+      <a class="nav-item" onclick="switchView('policies', this)">
+        <span class="nav-icon">📋</span>
+        <span>My Policies</span>
+      </a>
+      <a class="nav-item" onclick="switchView('claims', this)">
+        <span class="nav-icon">📑</span>
+        <span>Claims</span>
+      </a>
+      <a class="nav-item" onclick="switchView('profile', this)">
+        <span class="nav-icon">👤</span>
+        <span>Profile</span>
+      </a>
+      <a class="nav-item" onclick="switchView('settings', this)">
+        <span class="nav-icon">⚙️</span>
+        <span>Settings</span>
+      </a>
+    </nav>
+
+    <!-- User Meta Summary in Sidebar -->
+    <div class="sidebar-user-card" onclick="switchView('profile')">
+      <div class="sidebar-avatar" id="sidebarAvatarInitial">A</div>
+      <div class="sidebar-user-meta">
+        <div class="user-name" id="sidebarUserName">Akshaya Lakshmi S</div>
+        <div class="user-role">Insured Member</div>
+      </div>
+    </div>
+
+    <!-- Logout Action -->
+    <div class="sidebar-logout">
+      <button class="btn-logout-sidebar" onclick="handleLogout()">
+        <span>🚪</span>
+        <span>Sign Out</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ========================================================
+       MAIN APP CONTAINER & TOP NAVBAR
+       ======================================================== -->
+  <div class="portal-main">
+    <header class="top-navbar">
+      <div class="top-navbar-left">
+        <button class="mobile-menu-toggle" onclick="toggleMobileSidebar()" aria-label="Toggle Navigation">☰</button>
+        <div class="page-title">
+          <h1 id="currentSectionTitle">Dashboard</h1>
+        </div>
+      </div>
+
+      <div class="top-navbar-right">
+        <!-- Interactive Notification Bell -->
+        <div class="notification-wrapper">
+          <button class="notification-btn" onclick="toggleNotificationDropdown()" aria-label="Notifications">
+            🔔
+            <span class="notification-badge"></span>
+          </button>
+          <div class="notification-dropdown" id="notificationDropdown">
+            <div class="notification-header">
+              <span>Customer Notifications</span>
+              <span style="color:#1e40af; cursor:pointer;" onclick="markAllNotificationsRead()">Mark read</span>
+            </div>
+            <div class="notification-item" onclick="switchView('claims')">
+              <strong>Claim #1001 Approved</strong>
+              <p>Your hospital incident claim was adjudicated and approved for payment.</p>
+              <div class="time">2 hours ago</div>
+            </div>
+            <div class="notification-item" onclick="switchView('policies')">
+              <strong>Policy Auto-Renewed</strong>
+              <p>Comprehensive Health Guard renewed for another 12-month period.</p>
+              <div class="time">Yesterday</div>
+            </div>
+            <div class="notification-item" onclick="switchView('settings')">
+              <strong>Paperless Statement Ready</strong>
+              <p>Your monthly insured premium summary is now available.</p>
+              <div class="time">3 days ago</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Profile Avatar Button -->
+        <div class="user-profile-summary" onclick="switchView('profile')" title="View Account Profile">
+          <div class="header-avatar" id="headerAvatarInitial">A</div>
+          <div class="header-user-text">
+            <div class="header-name" id="topNavUserName">Akshaya Lakshmi S</div>
+            <div class="header-id" id="topNavUserId">Policyholder #APX-8924</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ========================================================
+         PORTAL VIEWS
+         ======================================================== -->
+    <main class="portal-content">
+
+      <!-- 1. DASHBOARD VIEW -->
+      <section id="view-dashboard" class="portal-view active">
+        <!-- Welcome Hero Banner -->
+        <div class="welcome-banner">
+          <div class="welcome-text">
+            <h2>Welcome back, <span id="welcomeUserName">Alex</span>!</h2>
+            <p>Your policy portfolio is active and fully protected. Review your real-time coverage and recent claim filings below.</p>
+          </div>
+          <button class="banner-action-btn" onclick="openFileClaimModal()">
+            <span>➕</span>
+            <span>File a Claim</span>
+          </button>
+        </div>
+
+        <!-- 4 Key Dashboard Cards -->
+        <div class="metrics-row">
+          <div class="metric-card">
+            <div class="metric-meta">
+              <div class="metric-label">Total Policies</div>
+              <div class="metric-number" id="dashTotalPolicies">0</div>
+            </div>
+            <div class="metric-icon-box blue">📋</div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-meta">
+              <div class="metric-label">Active Policies</div>
+              <div class="metric-number" id="dashActivePolicies">0</div>
+            </div>
+            <div class="metric-icon-box emerald">🛡️</div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-meta">
+              <div class="metric-label">Pending Claims</div>
+              <div class="metric-number" id="dashPendingClaims">0</div>
+            </div>
+            <div class="metric-icon-box amber">⏳</div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-meta">
+              <div class="metric-label">Approved Claims</div>
+              <div class="metric-number" id="dashApprovedClaims">0</div>
+            </div>
+            <div class="metric-icon-box green">✅</div>
+          </div>
+        </div>
+
+        <!-- Quick Actions Bar -->
+        <div class="quick-actions-strip">
+          <div class="quick-actions-left">
+            <span>⚡ Quick Actions:</span>
+          </div>
+          <div class="quick-action-buttons">
+            <button class="btn-quick" onclick="switchView('policies')">
+              <span>📋</span> View Policies
+            </button>
+            <button class="btn-quick" onclick="openFileClaimModal()">
+              <span>📝</span> File a Claim
+            </button>
+            <button class="btn-quick" onclick="switchView('claims')">
+              <span>📑</span> View Claims
+            </button>
+            <button class="btn-quick" onclick="openAddPolicyModal()">
+              <span>➕</span> Add New Policy
+            </button>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <!-- Active Policies Section -->
+          <div class="portal-card">
+            <div class="portal-card-header">
+              <div class="portal-card-title">
+                <h3>My Active Policies</h3>
+                <span class="count-badge" id="dashPolicyBadge">0 Active</span>
+              </div>
+              <button class="btn-details" onclick="switchView('policies')">View All Policies →</button>
+            </div>
+            <div class="policies-grid" id="dashboardPoliciesGrid">
+              <!-- Rendered via JavaScript -->
+            </div>
+          </div>
+
+          <!-- Recent Claims Section -->
+          <div class="portal-card">
+            <div class="portal-card-header">
+              <div class="portal-card-title">
+                <h3>Recent Claims</h3>
+                <span class="count-badge" id="dashClaimBadge">0 Filed</span>
+              </div>
+              <button class="btn-details" onclick="switchView('claims')">View All Claims →</button>
+            </div>
+            <div class="responsive-table-wrap">
+              <table class="portal-table">
+                <thead>
+                  <tr>
+                    <th>Claim ID</th>
+                    <th>Policy Ref</th>
+                    <th>Claim Reason</th>
+                    <th>Claim Amount</th>
+                    <th>Claim Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="dashboardClaimsTableBody">
+                  <!-- Rendered via JavaScript -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. MY POLICIES PAGE -->
+      <section id="view-policies" class="portal-view">
+        <div class="portal-card">
+          <div class="portal-card-header">
+            <div class="portal-card-title">
+              <h3>My Policies</h3>
+              <span class="count-badge" id="policiesTotalBadge">0 Policies</span>
+            </div>
+            <div class="portal-card-controls">
+              <div class="search-box">
+                <span class="search-box-icon">🔍</span>
+                <input type="text" id="policySearchInput" placeholder="Search policies by name..." oninput="handlePolicySearch()">
+              </div>
+              <select id="policyStatusFilter" class="filter-select" onchange="handlePolicyFilter()">
+                <option value="ALL">All Statuses</option>
+                <option value="Active">Active</option>
+                <option value="Expired">Expired</option>
+              </select>
+              <button class="btn-primary-action" onclick="openAddPolicyModal()">+ Add Policy</button>
+            </div>
+          </div>
+
+          <div class="responsive-table-wrap">
+            <table class="portal-table">
+              <thead>
+                <tr>
+                  <th>Policy Number</th>
+                  <th>Policy Name</th>
+                  <th>Type</th>
+                  <th>Premium</th>
+                  <th>Coverage Amount</th>
+                  <th>Start Date</th>
+                  <th>Expiry Date</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="policiesTableBody">
+                <!-- Rendered via JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. CLAIMS PAGE -->
+      <section id="view-claims" class="portal-view">
+        <div class="portal-card">
+          <div class="portal-card-header">
+            <div class="portal-card-title">
+              <h3>Claims Management</h3>
+              <span class="count-badge" id="claimsTotalBadge">0 Claims</span>
+            </div>
+            <div class="portal-card-controls">
+              <div class="search-box">
+                <span class="search-box-icon">🔍</span>
+                <input type="text" id="claimSearchInput" placeholder="Search claim incident..." oninput="handleClaimSearch()">
+              </div>
+              <select id="claimStatusFilter" class="filter-select" onchange="handleClaimFilter()">
+                <option value="ALL">All Statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="Approved">Approved</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+              <button class="btn-primary-action" onclick="openFileClaimModal()">+ File New Claim</button>
+            </div>
+          </div>
+
+          <div class="responsive-table-wrap">
+            <table class="portal-table">
+              <thead>
+                <tr>
+                  <th>Claim ID</th>
+                  <th>Policy Ref</th>
+                  <th>Claim Reason</th>
+                  <th>Claim Amount</th>
+                  <th>Claim Date</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="claimsTableBody">
+                <!-- Rendered via JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. PROFILE PAGE -->
+      <section id="view-profile" class="portal-view">
+        <div class="profile-grid">
+          <!-- Left Identity Card -->
+          <div class="profile-card-left">
+            <div class="profile-big-avatar" id="profileBigAvatar">A</div>
+            <h3 id="profileCardName">Akshaya Lakshmi S</h3>
+            <span class="profile-badge-role">Primary Policyholder</span>
+
+            <div class="profile-meta-list">
+              <div class="profile-meta-row">
+                <span>Account ID:</span>
+                <strong id="profileMemberId">APX-8924</strong>
+              </div>
+              <div class="profile-meta-row">
+                <span>Member Since:</span>
+                <strong id="profileMemberSince">January 2023</strong>
+              </div>
+              <div class="profile-meta-row">
+                <span>Total Coverage:</span>
+                <strong id="profileTotalCoverage">₹335,000.00</strong>
+              </div>
+              <div class="profile-meta-row">
+                <span>Account Status:</span>
+                <span class="status-pill Active">Verified</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Profile Details / Edit Section -->
+          <div class="profile-card-right">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+              <div>
+                <h3 style="font-size:18px; font-weight:700;">Policyholder Profile</h3>
+                <p style="font-size:13px; color:var(--text-muted); margin-top:2px;">Manage your personal and contact details on file</p>
+              </div>
+              <button class="btn-primary-action" id="btnEditProfile" onclick="enableProfileEditing()">Edit Profile</button>
+            </div>
+
+            <form id="profileForm" onsubmit="saveProfileChanges(event)">
+              <div class="form-grid-2col">
+                <div class="input-field-group">
+                  <label for="profileInputName">Full Name</label>
+                  <input type="text" id="profileInputName" value="Akshaya Lakshmi S" required disabled>
+                </div>
+                <div class="input-field-group">
+                  <label for="profileInputEmail">Email Address</label>
+                  <input type="email" id="profileInputEmail" value="akshaya162k@gmail.com" required disabled>
+                </div>
+              </div>
+
+              <div class="form-grid-2col">
+                <div class="input-field-group">
+                  <label for="profileInputPhone">Phone Number</label>
+                  <input type="tel" id="profileInputPhone" value="(555) 382-9910" required disabled>
+                </div>
+                <div class="input-field-group">
+                  <label for="profileInputAddress">Residential Address</label>
+                  <input type="text" id="profileInputAddress" value="742 Evergreen Terrace, Springfield, OR" required disabled>
+                </div>
+              </div>
+
+              <div id="profileActionButtons" style="display:none; justify-content:flex-end; gap:12px; margin-top:16px;">
+                <button type="button" class="btn-outline-action" onclick="cancelProfileEditing()">Cancel</button>
+                <button type="submit" class="btn-primary-action">Save Changes</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. SETTINGS PAGE -->
+      <section id="view-settings" class="portal-view">
+        <div class="settings-stack">
+          <!-- Notification Preferences -->
+          <div class="settings-card">
+            <div class="settings-card-header">
+              <h3>Notification Preferences</h3>
+              <p>Configure which alerts you receive regarding your policies and claim status</p>
+            </div>
+
+            <div class="toggle-option">
+              <div class="toggle-info">
+                <h4>Claim Status Updates</h4>
+                <p>Receive email updates when an adjuster reviews or adjudicates your claim</p>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" checked onchange="showToast('Notification preference updated')">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+
+            <div class="toggle-option">
+              <div class="toggle-info">
+                <h4>Premium Renewal Reminders</h4>
+                <p>Receive alerts 15 days before policy premium due dates</p>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" checked onchange="showToast('Notification preference updated')">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+
+            <div class="toggle-option">
+              <div class="toggle-info">
+                <h4>Digital Paperless Billing</h4>
+                <p>Receive monthly statements digitally instead of via postal mail</p>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" checked onchange="showToast('Paperless billing updated')">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Security & Change Password -->
+          <div class="settings-card">
+            <div class="settings-card-header">
+              <h3>Security & Password</h3>
+              <p>Update your account login password to keep your policy information secure</p>
+            </div>
+
+            <form onsubmit="handleChangePassword(event)">
+              <div class="form-grid-2col">
+                <div class="input-field-group">
+                  <label for="currentPasswordInput">Current Password</label>
+                  <input type="password" id="currentPasswordInput" placeholder="Enter current password" required>
+                </div>
+                <div class="input-field-group">
+                  <label for="newPasswordInput">New Password (min 8 characters) *</label>
+                  <input type="password" id="newPasswordInput" placeholder="Enter new password" minlength="8" required>
+                </div>
+              </div>
+              <div class="input-field-group" style="margin-bottom:18px;">
+                <label for="confirmNewPasswordInput">Confirm New Password *</label>
+                <input type="password" id="confirmNewPasswordInput" placeholder="Confirm new password" minlength="8" required>
+              </div>
+
+              <div style="display:flex; justify-content:flex-end;">
+                <button type="submit" class="btn-primary-action">Update Password</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Session Controls -->
+          <div class="settings-card">
+            <div class="settings-card-header">
+              <h3>Account Session</h3>
+              <p>Sign out of your active customer portal session</p>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <strong style="font-size:14px;">End Current Session</strong>
+                <p style="font-size:12.5px; color:var(--text-muted);">Sign out securely from this device</p>
+              </div>
+              <button class="btn-danger-action" style="padding:9px 18px; font-size:13px;" onclick="handleLogout()">Sign Out</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ========================================================
+         MOBILE BOTTOM NAVIGATION BAR
+         ======================================================== -->
+    <nav class="mobile-bottom-nav">
+      <a class="active" onclick="switchView('dashboard', this)">
+        <span class="m-icon">📊</span>
+        <span>Dashboard</span>
+      </a>
+      <a onclick="switchView('policies', this)">
+        <span class="m-icon">📋</span>
+        <span>Policies</span>
+      </a>
+      <a onclick="switchView('claims', this)">
+        <span class="m-icon">📑</span>
+        <span>Claims</span>
+      </a>
+      <a onclick="switchView('profile', this)">
+        <span class="m-icon">👤</span>
+        <span>Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- ========================================================
+       MODALS: Policy Details, Add/Edit Policy, File Claim
+       ======================================================== -->
+
+  <!-- 1. POLICY DETAILS MODAL -->
+  <div class="portal-modal-backdrop" id="policyDetailsModal">
+    <div class="portal-modal-container">
+      <div class="portal-modal-header">
+        <h3 id="detailsModalPolicyName">Comprehensive Health Guard</h3>
+        <button class="btn-close-modal" onclick="closeModal('policyDetailsModal')">&times;</button>
+      </div>
+      <div class="portal-modal-body">
+        <div class="details-block">
+          <h4>Policy Information</h4>
+          <div class="details-grid">
+            <div class="d-label">Policy Number:</div>
+            <div class="d-value" id="detPolicyNumber">POL-1001</div>
+            <div class="d-label">Policy Category:</div>
+            <div class="d-value" id="detPolicyType">Health Insurance</div>
+            <div class="d-label">Current Status:</div>
+            <div class="d-value" id="detPolicyStatus"><span class="status-pill Active">Active</span></div>
+          </div>
+        </div>
+
+        <div class="details-block">
+          <h4>Coverage & Premium Terms</h4>
+          <div class="details-grid">
+            <div class="d-label">Total Coverage:</div>
+            <div class="d-value" id="detCoverageAmount" style="color:#1e40af; font-size:15px;">₹50,000.00</div>
+            <div class="d-label">Premium Amount:</div>
+            <div class="d-value" id="detPremium">₹350.00 / month</div>
+            <div class="d-label">Policy Duration:</div>
+            <div class="d-value" id="detDuration">12 Months</div>
+          </div>
+        </div>
+
+        <div class="details-block">
+          <h4>Coverage Period</h4>
+          <div class="details-grid">
+            <div class="d-label">Effective Date:</div>
+            <div class="d-value" id="detStartDate">2024-01-01</div>
+            <div class="d-label">Renewal Date:</div>
+            <div class="d-value" id="detEndDate">2025-01-01</div>
+          </div>
+        </div>
+      </div>
+      <div class="portal-modal-footer">
+        <button class="btn-outline-action" onclick="closeModal('policyDetailsModal')">Close</button>
+        <button class="btn-primary-action" onclick="openFileClaimModal(currentViewingPolicyNum)">File Claim on this Policy</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. ADD / EDIT POLICY MODAL -->
+  <div class="portal-modal-backdrop" id="policyFormModal">
+    <div class="portal-modal-container">
+      <div class="portal-modal-header">
+        <h3 id="policyFormModalTitle">Add New Policy</h3>
+        <button class="btn-close-modal" onclick="closeModal('policyFormModal')">&times;</button>
+      </div>
+      <form id="policyForm" onsubmit="savePolicy(event)">
+        <div class="portal-modal-body">
+          <input type="hidden" id="policyFormId">
+
+          <div class="input-field-group" style="margin-bottom:14px;">
+            <label for="policyInputName">Policy Plan Name *</label>
+            <input type="text" id="policyInputName" placeholder="e.g. Platinum Health Protection" required>
+          </div>
+
+          <div class="form-grid-2col" style="margin-bottom:14px;">
+            <div class="input-field-group">
+              <label for="policyInputType">Policy Type</label>
+              <select id="policyInputType">
+                <option value="Health">Health</option>
+                <option value="Auto">Auto</option>
+                <option value="Life">Life</option>
+                <option value="Home">Home</option>
+                <option value="General">General</option>
+              </select>
+            </div>
+            <div class="input-field-group">
+              <label for="policyInputDuration">Policy Duration *</label>
+              <input type="text" id="policyInputDuration" placeholder="e.g. 12 Months" required>
+            </div>
+          </div>
+
+          <div class="form-grid-2col" style="margin-bottom:14px;">
+            <div class="input-field-group">
+              <label for="policyInputPremium">Premium Amount (₹) *</label>
+              <input type="number" step="0.01" min="0.01" id="policyInputPremium" placeholder="e.g. 299.99" required>
+            </div>
+            <div class="input-field-group">
+              <label for="policyInputCoverage">Coverage Amount (₹) *</label>
+              <input type="number" step="0.01" min="0.01" id="policyInputCoverage" placeholder="e.g. 50000.00" required>
+            </div>
+          </div>
+        </div>
+        <div class="portal-modal-footer">
+          <button type="button" class="btn-outline-action" onclick="closeModal('policyFormModal')">Cancel</button>
+          <button type="submit" class="btn-primary-action" id="btnSavePolicySubmit">Save Policy</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. FILE / EDIT CLAIM MODAL -->
+  <div class="portal-modal-backdrop" id="claimFormModal">
+    <div class="portal-modal-container">
+      <div class="portal-modal-header">
+        <h3 id="claimFormModalTitle">File New Claim</h3>
+        <button class="btn-close-modal" onclick="closeModal('claimFormModal')">&times;</button>
+      </div>
+      <form id="claimForm" onsubmit="saveClaim(event)">
+        <div class="portal-modal-body">
+          <input type="hidden" id="claimFormId">
+
+          <div class="input-field-group" style="margin-bottom:14px;">
+            <label for="claimSelectPolicy">Select Insured Policy *</label>
+            <select id="claimSelectPolicy" required>
+              <!-- Populated via JavaScript with user policies -->
+            </select>
+          </div>
+
+          <div class="input-field-group" style="margin-bottom:14px;">
+            <label for="claimInputReason">Incident / Claim Reason *</label>
+            <input type="text" id="claimInputReason" placeholder="e.g. Emergency ER Treatment for Ankle Sprain" required>
+          </div>
+
+          <div class="form-grid-2col" style="margin-bottom:14px;">
+            <div class="input-field-group">
+              <label for="claimInputAmount">Claim Amount (₹) *</label>
+              <input type="number" step="0.01" min="0.01" id="claimInputAmount" placeholder="e.g. 1500.00" required>
+            </div>
+            <div class="input-field-group">
+              <label for="claimInputDate">Date of Incident *</label>
+              <input type="date" id="claimInputDate" required>
+            </div>
+          </div>
+
+          <div class="input-field-group" style="margin-bottom:14px;">
+            <label for="claimInputDescription">Incident Description & Remarks</label>
+            <textarea id="claimInputDescription" rows="3" placeholder="Provide additional details regarding the incident, location, or healthcare provider..."></textarea>
+          </div>
+
+          <div class="input-field-group" id="claimStatusGroup" style="display:none; margin-bottom:14px;">
+            <label for="claimInputStatus">Claim Status</label>
+            <select id="claimInputStatus">
+              <option value="Pending">Pending</option>
+              <option value="Approved">Approved</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+        </div>
+        <div class="portal-modal-footer">
+          <button type="button" class="btn-outline-action" onclick="closeModal('claimFormModal')">Cancel</button>
+          <button type="submit" class="btn-primary-action" id="btnSaveClaimSubmit">Submit Claim</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. CLAIM DETAILS MODAL -->
+  <div class="portal-modal-backdrop" id="claimDetailsModal">
+    <div class="portal-modal-container">
+      <div class="portal-modal-header">
+        <h3 id="detailsClaimTitle">Claim Adjudication Details</h3>
+        <button class="btn-close-modal" onclick="closeModal('claimDetailsModal')">&times;</button>
+      </div>
+      <div class="portal-modal-body">
+        <div class="details-block">
+          <h4>Claim Overview</h4>
+          <div class="details-grid">
+            <div class="d-label">Claim ID:</div>
+            <div class="d-value" id="detClaimId">#CLM-1001</div>
+            <div class="d-label">Policy Number:</div>
+            <div class="d-value" id="detClaimPolicyNum">POL-1001</div>
+            <div class="d-label">Status:</div>
+            <div class="d-value" id="detClaimStatus"><span class="status-pill Approved">Approved</span></div>
+          </div>
+        </div>
+
+        <div class="details-block">
+          <h4>Financial Adjudication</h4>
+          <div class="details-grid">
+            <div class="d-label">Claimed Amount:</div>
+            <div class="d-value" id="detClaimAmount" style="color:#1e40af; font-size:15px;">₹3,200.00</div>
+            <div class="d-label">Incident Date:</div>
+            <div class="d-value" id="detClaimDate">2025-02-10</div>
+          </div>
+        </div>
+
+        <div class="details-block">
+          <h4>Incident Reason</h4>
+          <p id="detClaimReason" style="font-size:13.5px; color:var(--text-dark); line-height:1.5;">Emergency Hospitalization & Care</p>
+        </div>
+      </div>
+      <div class="portal-modal-footer">
+        <button class="btn-primary-action" onclick="closeModal('claimDetailsModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Toast Shelf -->
+  <div class="toast-shelf" id="toastShelf"></div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

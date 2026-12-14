@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify Your Email | Insurance Ease Portal</title>
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+  <div class="auth-wrapper" style="max-width: 580px; grid-template-columns: 1fr;">
+    <div class="auth-form-container" style="padding: 44px 36px; text-align: center;">
+      <div class="verify-icon-wrap">
+        ✉️
+      </div>
+
+      <div class="auth-header" style="text-align: center; margin-bottom: 16px;">
+        <h2>Verify Your Email</h2>
+        <p>Please check your email and click the verification link to activate your account.</p>
+      </div>
+
+      <div id="alertBox" class="alert-box" role="alert" aria-live="polite"></div>
+
+      <form id="verifyForm" onsubmit="handleVerifyEmail(event)" style="text-align: left; margin-bottom: 20px;">
+        <div class="form-group">
+          <label for="verificationToken">Verification Security Code / Token</label>
+          <div class="input-with-icon">
+            <span class="input-icon">🔑</span>
+            <input
+              type="text"
+              id="verificationToken"
+              placeholder="Paste security code or click link from your email"
+              required
+              autocomplete="off"
+            >
+          </div>
+        </div>
+
+        <button type="submit" id="verifyBtn" class="btn-primary" style="margin-top: 10px;">
+          Verify Account
+        </button>
+      </form>
+
+      <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 10px;">
+        <button
+          type="button"
+          id="resendBtn"
+          class="btn-outline"
+          onclick="handleResendVerification()"
+        >
+          Resend Verification Email
+        </button>
+        <div id="cooldownMsg" class="resend-cooldown-text"></div>
+      </div>
+
+      <div class="auth-switch" style="margin-top: 24px;">
+        <a href="login.html" style="font-weight: 600;">&larr; Back to Login</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+</body>
+</html>

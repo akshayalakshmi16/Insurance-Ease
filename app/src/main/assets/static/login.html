@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Login | Insurance Ease Portal</title>
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+  <div class="auth-wrapper">
+    <!-- Left Hero Side: Insurance Illustration & Branding -->
+    <div class="auth-hero">
+      <div class="hero-brand">
+        <div class="brand-shield-icon">🛡️</div>
+        <h2>Insurance Ease</h2>
+      </div>
+
+      <div class="hero-content">
+        <span class="hero-tagline">Customer Protection Portal</span>
+        <h1>Insurance Ease Portal</h1>
+        <p>Securely manage your insurance policies and claims.</p>
+
+        <div class="hero-features">
+          <div class="feature-item">
+            <div class="feature-check">✓</div>
+            <span>Instant digital claim filing & tracking</span>
+          </div>
+          <div class="feature-item">
+            <div class="feature-check">✓</div>
+            <span>Consolidated policy coverage in Rupees (₹)</span>
+          </div>
+          <div class="feature-item">
+            <div class="feature-check">✓</div>
+            <span>BCrypt password hashing & session security</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-footer">
+        <span>🔒 Secure 256-Bit SSL Insured Customer Access</span>
+      </div>
+    </div>
+
+    <!-- Right Form Side: Customer Login -->
+    <div class="auth-form-container">
+      <div class="auth-header">
+        <h2>Customer Sign In</h2>
+        <p>Securely manage your insurance policies and claims.</p>
+      </div>
+
+      <div id="alertBox" class="alert-box" role="alert" aria-live="polite"></div>
+
+      <form id="loginForm" onsubmit="handleLogin(event)" novalidate>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <div class="input-with-icon">
+            <span class="input-icon">✉️</span>
+            <input
+              type="email"
+              id="email"
+              placeholder="name@domain.com"
+              required
+              autocomplete="email"
+              aria-required="true"
+            >
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="input-with-icon">
+            <span class="input-icon">🔒</span>
+            <input
+              type="password"
+              id="password"
+              placeholder="Enter your password"
+              required
+              autocomplete="current-password"
+              aria-required="true"
+            >
+            <button
+              type="button"
+              class="toggle-password-btn"
+              onclick="togglePasswordVisibility('password', this)"
+              aria-label="Show password"
+            >👁️</button>
+          </div>
+        </div>
+
+        <div class="form-row-helpers">
+          <label class="remember-me">
+            <input type="checkbox" id="rememberMe" checked>
+            <span>Remember email</span>
+          </label>
+          <a href="forgot-password.html" class="forgot-btn">Forgot Password?</a>
+        </div>
+
+        <button type="submit" id="loginBtn" class="btn-primary">
+          Sign In to Account
+        </button>
+      </form>
+
+      <div class="auth-switch">
+        Don't have an account? <a href="signup.html">Create Account</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+</body>
+</html>

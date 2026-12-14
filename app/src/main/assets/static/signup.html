@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Registration | Insurance Ease Portal</title>
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+  <div class="auth-wrapper">
+    <!-- Left Hero Side -->
+    <div class="auth-hero">
+      <div class="hero-brand">
+        <div class="brand-shield-icon">🛡️</div>
+        <h2>Insurance Ease</h2>
+      </div>
+
+      <div class="hero-content">
+        <span class="hero-tagline">New Policyholder Enrollment</span>
+        <h1>Protected Coverage for You & Your Family</h1>
+        <p>Set up your customer portal account to manage coverage, access digital policy cards, and file instant claims with zero hassle.</p>
+
+        <div class="hero-features">
+          <div class="feature-item">
+            <div class="feature-check">✓</div>
+            <span>Fast digital policy enrollment</span>
+          </div>
+          <div class="feature-item">
+            <div class="feature-check">✓</div>
+            <span>24/7 emergency claim filing assistance</span>
+          </div>
+          <div class="feature-item">
+            <div class="feature-check">✓</div>
+            <span>Cryptographic single-use verification links</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-footer">
+        <span>🔒 Certified by National Insurance Regulatory Board</span>
+      </div>
+    </div>
+
+    <!-- Right Form Side -->
+    <div class="auth-form-container">
+      <div class="auth-header">
+        <h2>Create Account</h2>
+        <p>Enter your details to register as a protected member</p>
+      </div>
+
+      <div id="alertBox" class="alert-box" role="alert" aria-live="polite"></div>
+
+      <form id="signupForm" onsubmit="handleSignup(event)" novalidate>
+        <div class="form-group">
+          <label for="name">Full Name *</label>
+          <div class="input-with-icon">
+            <span class="input-icon">👤</span>
+            <input
+              type="text"
+              id="name"
+              placeholder="e.g. Eleanor Vance"
+              required
+              minlength="2"
+              autocomplete="name"
+              aria-required="true"
+            >
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address *</label>
+          <div class="input-with-icon">
+            <span class="input-icon">✉️</span>
+            <input
+              type="email"
+              id="email"
+              placeholder="eleanor@example.com"
+              required
+              autocomplete="email"
+              aria-required="true"
+            >
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number *</label>
+          <div class="input-with-icon">
+            <span class="input-icon">📞</span>
+            <input
+              type="tel"
+              id="phone"
+              placeholder="e.g. +91 98765 43210 or 10-digit number"
+              required
+              autocomplete="tel"
+              aria-required="true"
+            >
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="address">Address (Optional)</label>
+          <div class="input-with-icon">
+            <span class="input-icon">🏠</span>
+            <input
+              type="text"
+              id="address"
+              placeholder="e.g. 100 MG Road, Bangalore, KA"
+              autocomplete="street-address"
+            >
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password (Minimum 8 characters) *</label>
+          <div class="input-with-icon">
+            <span class="input-icon">🔒</span>
+            <input
+              type="password"
+              id="password"
+              placeholder="StrongPassword@123"
+              minlength="8"
+              required
+              autocomplete="new-password"
+              aria-required="true"
+            >
+            <button
+              type="button"
+              class="toggle-password-btn"
+              onclick="togglePasswordVisibility('password', this)"
+              aria-label="Show password"
+            >👁️</button>
+          </div>
+
+          <!-- Password Strength Indicator -->
+          <div id="passwordStrengthContainer" class="password-strength-container" style="display:none;">
+            <div class="strength-bars">
+              <div class="strength-bar"></div>
+              <div class="strength-bar"></div>
+              <div class="strength-bar"></div>
+            </div>
+            <div class="strength-text">Password Strength: Weak</div>
+          </div>
+
+          <div class="password-rules-list">
+            <div id="ruleLength" class="rule-item"><span class="rule-icon">•</span> At least 8 characters</div>
+            <div id="ruleUpper" class="rule-item"><span class="rule-icon">•</span> At least one uppercase letter (A-Z)</div>
+            <div id="ruleLower" class="rule-item"><span class="rule-icon">•</span> At least one lowercase letter (a-z)</div>
+            <div id="ruleNum" class="rule-item"><span class="rule-icon">•</span> At least one number (0-9)</div>
+            <div id="ruleSpecial" class="rule-item"><span class="rule-icon">•</span> At least one special symbol (@, $, !, %, etc.)</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password *</label>
+          <div class="input-with-icon">
+            <span class="input-icon">🔒</span>
+            <input
+              type="password"
+              id="confirmPassword"
+              placeholder="Re-enter your password"
+              minlength="8"
+              required
+              autocomplete="new-password"
+              aria-required="true"
+            >
+            <button
+              type="button"
+              class="toggle-password-btn"
+              onclick="togglePasswordVisibility('confirmPassword', this)"
+              aria-label="Show password"
+            >👁️</button>
+          </div>
+        </div>
+
+        <button type="submit" id="signupBtn" class="btn-primary">
+          Create Account
+        </button>
+      </form>
+
+      <div class="auth-switch">
+        Already have an account? <a href="login.html">Login</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+</body>
+</html>
